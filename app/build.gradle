@@ -1,22 +1,34 @@
 plugins {
     id 'com.android.application'
-    // ไม่ต้องใส่ id 'org.jetbrains.kotlin.android' เพราะ AGP 9.0 มี Built-in Kotlin ในตัวแล้ว
 }
 
 android {
     namespace 'com.baansuansudarat.postharvestcare'
-    compileSdk 34
+    compileSdk 35
 
     defaultConfig {
         applicationId "com.baansuansudarat.postharvestcare"
         minSdk 24
-        targetSdk 34
+        targetSdk 35
         versionCode 1
         versionName "1.0"
     }
 
+    // เพิ่มส่วนนี้เพื่อให้ APK ติดตั้งง่ายขึ้นบน Android 15 (เปิดครบทั้ง V1, V2, V3)
+    signingConfigs {
+        debug {
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
+        }
+    }
+
     buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
         release {
+            signingConfig signingConfigs.debug
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
@@ -26,20 +38,12 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
-
-    // ไม่ต้องมี kotlinOptions เพราะ AGP 9.0 ใช้ Built-in Kotlin
-    // ถ้าต้องการกำหนด jvmTarget ให้ใช้แบบนี้แทน:
-    // kotlin {
-    //     compilerOptions {
-    //         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
-    //     }
-    // }
 }
 
 dependencies {
-    implementation 'androidx.core:core-ktx:1.12.0'
-    implementation 'androidx.appcompat:appcompat:1.6.1'
-    implementation 'com.google.android.material:material:1.11.0'
-    // จุดที่ห้ามลบ: จำเป็นสำหรับโค้ดปัดลงรีเฟรช (SwipeRefreshLayout)
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    // จำเป็นสำหรับโค้ดปัดลงรีเฟรช (ห้ามลบ)
     implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
 }
